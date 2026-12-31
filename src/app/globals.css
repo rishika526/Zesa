@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #FAF6F1;
+  --bg-surface: #FFFDF9;
+  --bg-sidebar: #F3EAE0;
+  --bg-hover: #EAE0D5;
+  --bg-accent-soft: #F1DFD1;
+  --border-stone: #E5D8CB;
+
+  --ink-primary: #1F1A17;
+  --ink-secondary: #6F6258;
+  --ink-muted: #9C8E82;
+
+  --accent-cocoa: #2E241F;
+  --accent-cocoa-hover: #42342D;
+  --accent-terracotta: #B8735B;
+
+  --status-paid-bg: #E6EFE9;
+  --status-paid-text: #2E5A44;
+  --status-pending-bg: #F8E8DA;
+  --status-pending-text: #9A552E;
+  --status-overdue-bg: #F5E2DF;
+  --status-overdue-text: #9E4239;
+  --status-draft-bg: #EFE7DE;
+  --status-draft-text: #6A5D52;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-sidebar: var(--bg-sidebar);
+  --color-hover: var(--bg-hover);
+  --color-accent-soft: var(--bg-accent-soft);
+  --color-stone: var(--border-stone);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-cocoa: var(--accent-cocoa);
+  --color-cocoa-hover: var(--accent-cocoa-hover);
+  --color-terracotta: var(--accent-terracotta);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DFD1C3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CBB9A7;
+}
+
+/* Clean A4 print styling for Invoices & Proposals */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1F1A17 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFDF9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
